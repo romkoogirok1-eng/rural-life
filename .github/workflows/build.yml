@@ -25,7 +25,7 @@ jobs:
           unzip -q Godot_v3.6.3-stable_export_templates.tpz
           mv templates/* ~/.local/share/godot/templates/3.6.3.stable/
 
-      - name: Export Windows EXE
+      - name: Export Windows 32-bit EXE + PCK
         run: |
           cat << 'EOF' > export_presets.cfg
           [preset.0]
@@ -41,7 +41,7 @@ jobs:
 
           [preset.0.options]
           binary_format/64_bits=false
-          binary_format/embed_pck=true
+          binary_format/embed_pck=false
           EOF
           mkdir -p build
           ./godot --no-window --export "Windows Desktop" build/RuralLife.exe
@@ -50,4 +50,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: RuralLife-Windows
-          path: build/RuralLife.exe
+          path: build/
