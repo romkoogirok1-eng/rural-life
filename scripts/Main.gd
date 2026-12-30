@@ -20,9 +20,7 @@ func _ready():
 	var sun = DirectionalLight.new()
 	sun.rotation_degrees = Vector3(-50, -35, 0)
 	sun.light_color = Color(1.0, 0.94, 0.82)
-	sun.shadow_enabled = true # вимкніть (false), якщо гальмує
-	sun.directional_shadow_mode = DirectionalLight.SHADOW_ORTHOGONAL
-	sun.directional_shadow_max_distance = 45
+	sun.shadow_enabled = false
 	add_child(sun)
 	add_child(world)
 	player.translation = Vector3(0, 0.1, 2)
@@ -32,7 +30,7 @@ func _ready():
 	cam.fov = 45
 	add_child(cam)
 	cam.translation = player.translation + OFFSET
-	cam.look_at(player.translation, Vector3.UP)
+	cam.call_deferred("look_at", player.translation, Vector3.UP)
 	cam.current = true
 	var layer = CanvasLayer.new()
 	add_child(layer)
