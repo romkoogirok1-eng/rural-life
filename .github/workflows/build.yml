@@ -1,0 +1,51 @@
+name: Build RuralLife EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download Godot 3.6.3
+        run: |
+          wget -q https://github.com
+          wget -q https://github.com
+          unzip -q Godot_v3.6.3-stable_linux_headless.64.zip
+          mv Godot_v3.6.3-stable_linux_headless.64 godot
+          chmod +x godot
+          mkdir -p ~/.local/share/godot/templates/3.6.3.stable
+          unzip -q Godot_v3.6.3-stable_export_templates.tpz
+          mv templates/* ~/.local/share/godot/templates/3.6.3.stable/
+
+      - name: Export Windows EXE
+        run: |
+          cat << 'EOF' > export_presets.cfg
+          [preset.0]
+          name="Windows Desktop"
+          platform="Windows Desktop"
+          runnable=true
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="build/RuralLife.exe"
+          script_export_mode=1
+
+          [preset.0.options]
+          binary_format/64_bits=false
+          binary_format/embed_pck=true
+          EOF
+          mkdir -p build
+          ./godot --no-window --export "Windows Desktop" build/RuralLife.exe
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: RuralLife-Windows
+          path: build/RuralLife.exe
